@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MyBusFare Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Inter,system-ui;
+background:linear-gradient(130deg,#4facfe,#00f2fe);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:#111;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+backdrop-filter:blur(10px);
+}
+
+.logo{
+font-weight:700;
+font-size:22px;
+color:white;
+}
+
+.navbuttons button{
+margin-left:10px;
+}
+
+button{
+border:none;
+padding:12px 20px;
+border-radius:14px;
+background:linear-gradient(135deg,#007bff,#5bc0ff);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:.25s;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:30px;
+}
+
+.card{
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(16px);
+border-radius:20px;
+padding:30px;
+margin-bottom:25px;
+box-shadow:0 20px 50px rgba(0,0,0,.15);
+animation:fade .35s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1}
+}
+
+h1{
+margin-top:0;
+}
+
+input{
+width:100%;
+padding:14px;
+margin-top:8px;
+border-radius:12px;
+border:1px solid #ddd;
+font-size:14px;
+}
+
+.trip{
+border:1px solid #eee;
+padding:18px;
+border-radius:14px;
+margin-top:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.tripinfo{
+max-width:70%;
+}
+
+.statgrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+margin-top:20px;
+}
+
+.statcard{
+background:white;
+border-radius:16px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.statnumber{
+font-size:28px;
+font-weight:700;
+}
+
+.small{
+font-size:13px;
+color:#666;
+}
+
+.ticket{
+text-align:center;
+}
+
+.qr{
+width:140px;
+height:140px;
+background:repeating-linear-gradient(
+45deg,
+black,
+black 5px,
+white 5px,
+white 10px
+);
+margin:20px auto;
+border-radius:8px;
+}
+
+.badge{
+padding:6px 10px;
+border-radius:8px;
+font-size:12px;
+font-weight:600;
+display:inline-block;
+}
+
+.valid{background:#d4f8d4;color:#127012}
+.cash{background:#d4ecff;color:#0057a8}
+.invalid{background:#ffd6d6;color:#a80000}
+
+footer{
+text-align:center;
+padding:30px;
+color:white;
+font-size:14px;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+
+<script>
+
+function show(id){
+document.querySelectorAll(".view").forEach(v=>v.style.display="none")
+document.getElementById(id).style.display="block"
+}
+
+function bookTicket(){
+show("ticket")
+}
+
+function validateTicket(){
+
+let code=document.getElementById("ticketinput").value
+let result=document.getElementById("result")
+
+if(code==="ABC1234"){
+result.innerHTML='<span class="badge valid">VALID TICKET</span>'
+}
+
+else if(code==="CASH111"){
+result.innerHTML='<span class="badge cash">CASH PAYMENT REQUIRED</span>'
+}
+
+else{
+result.innerHTML='<span class="badge invalid">INVALID TICKET</span>'
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">MyBusFare</div>
+
+<div class="navbuttons">
+
+<button onclick="show('search')">Book Trip</button>
+<button onclick="show('login')">Platform Access</button>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<div id="home" class="card view">
+
+<h1>African Bus Ticketing Infrastructure</h1>
+
+<p>
+
+MyBusFare is a digital platform connecting passengers, bus operators, and transport associations
+into a unified ticketing network across Africa.
+
+</p>
+
+<button onclick="show('search')">Search Bus Trips</button>
+
+</div>
+
+<div id="search" class="card view hidden">
+
+<h2>Search Trips</h2>
+
+<label>From</label>
+<input value="Johannesburg">
+
+<label>To</label>
+<input value="Durban">
+
+<label>Date</label>
+<input value="Tomorrow">
+
+<br><br>
+
+<button onclick="show('results')">Find Trips</button>
+
+</div>
+
+<div id="results" class="card view hidden">
+
+<h2>Available Trips</h2>
+
+<div class="trip">
+
+<div class="tripinfo">
+
+<b>Intercape Luxury Coach</b><br>
+Departure: 18:00<br>
+Seats Left: 12<br>
+Price: 350 ZAR
+
+</div>
+
+<button onclick="bookTicket()">Book</button>
+
+</div>
+
+<div class="trip">
+
+<div class="tripinfo">
+
+<b>Cityliner Express</b><br>
+Departure: 19:30<br>
+Seats Left: 8<br>
+Price: 320 ZAR
+
+</div>
+
+<button onclick="bookTicket()">Book</button>
+
+</div>
+
+</div>
+
+<div id="ticket" class="card view hidden ticket">
+
+<h2>Your Ticket</h2>
+
+<div class="qr"></div>
+
+<p><b>Ticket Code:</b> ABC1234</p>
+
+<p>Passenger: Demo User</p>
+
+<p>Seat: 17</p>
+
+<p>Route: Johannesburg → Durban</p>
+
+<p>Bus: Luxury Coach</p>
+
+<p>Plate: CA12345</p>
+
+<p class="small">Payment processed via Paystack split payments</p>
+
+</div>
+
+<div id="login" class="card view hidden">
+
+<h2>Platform Access</h2>
+
+<button onclick="show('operator')">Operator Dashboard</button>
+<button onclick="show('driver')">Driver Scanner</button>
+<button onclick="show('association')">Association Panel</button>
+<button onclick="show('admin')">Platform Admin</button>
+
+<h3>Demo Accounts</h3>
+
+<p>Operator: operator@demo.com</p>
+<p>Driver: driver@demo.com</p>
+<p>Association: association@demo.com</p>
+<p>Admin: admin@demo.com</p>
+
+</div>
+
+<div id="operator" class="card view hidden">
+
+<h2>Operator Dashboard</h2>
+
+<div class="statgrid">
+
+<div class="statcard">
+<div class="statnumber">22</div>
+<div class="small">Tickets Sold Today</div>
+</div>
+
+<div class="statcard">
+<div class="statnumber">7,700 ZAR</div>
+<div class="small">Revenue Today</div>
+</div>
+
+<div class="statcard">
+<div class="statnumber">6%</div>
+<div class="small">Platform Fee</div>
+</div>
+
+</div>
+
+<br>
+
+<button>Create Route</button>
+<button>Manage Drivers</button>
+<button>View Bookings</button>
+
+</div>
+
+<div id="driver" class="card view hidden">
+
+<h2>Driver Ticket Validation</h2>
+
+<label>Enter Ticket Code</label>
+
+<input id="ticketinput">
+
+<br><br>
+
+<button onclick="validateTicket()">Validate Ticket</button>
+
+<br><br>
+
+<div id="result"></div>
+
+</div>
+
+<div id="association" class="card view hidden">
+
+<h2>Association Dashboard</h2>
+
+<div class="statgrid">
+
+<div class="statcard">
+<div class="statnumber">12</div>
+<div class="small">Operators</div>
+</div>
+
+<div class="statcard">
+<div class="statnumber">38</div>
+<div class="small">Trips Today</div>
+</div>
+
+<div class="statcard">
+<div class="statnumber">2%</div>
+<div class="small">Revenue Share</div>
+</div>
+
+</div>
+
+</div>
+
+<div id="admin" class="card view hidden">
+
+<h2>Platform Admin</h2>
+
+<div class="statgrid">
+
+<div class="statcard">
+<div class="statnumber">3</div>
+<div class="small">Operators Pending</div>
+</div>
+
+<div class="statcard">
+<div class="statnumber">1</div>
+<div class="small">Associations Pending</div>
+</div>
+
+<div class="statcard">
+<div class="statnumber">12,600 ZAR</div>
+<div class="small">Platform Revenue Today</div>
+</div>
+
+</div>
+
+<br>
+
+<button>Approve Operators</button>
+<button>Review Disputes</button>
+
+</div>
+
+<div class="card">
+
+<h2>Payment Flow</h2>
+
+<ul>
+
+<li>Passengers pay for tickets via Paystack</li>
+<li>Split payments automatically distribute funds</li>
+<li>Operator receives ~94%</li>
+<li>Association receives ~2%</li>
+<li>MyBusFare collects platform fee</li>
+
+</ul>
+
+<p class="small">
+
+MyBusFare does not hold operator settlement funds.
+
+</p>
+
+</div>
+
+</div>
+
+<footer>
+
+MyBusFare Demonstration Environment
+
+</footer>
+
+</body>
+</html>
